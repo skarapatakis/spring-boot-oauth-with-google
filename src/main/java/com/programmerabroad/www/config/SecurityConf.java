@@ -1,0 +1,23 @@
+package com.programmerabroad.www.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+public class SecurityConf {
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+                .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/", "/css/**", "/js/**").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .logout(logout-> logout.logoutUrl("/logout").permitAll())
+                .oauth2Login(Customizer.withDefaults()); // Enables Google OAuth login
+        return http.build();
+    }
+}

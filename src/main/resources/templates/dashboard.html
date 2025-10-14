@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Dashboard</title>
+        <style>
+            span {
+                background-color: lightyellow;
+            }
+        </style>
+    </head>
+    <body>
+    <h1>Welcome to the secured dashboard page</h1>
+    <hr/>
+    <label for="name">Name:</label>
+    <span th:text="${name}" id="name"></span>
+    <br/>
+    <label for="email">Email:</label>
+    <span th:text="${email}" id="email"></span>
+    <hr/>
+
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/logout}">Logout</a>
+    </body>
+</html>
